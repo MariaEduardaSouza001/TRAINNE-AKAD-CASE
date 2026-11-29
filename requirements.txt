@@ -1,0 +1,17 @@
+# ── Coleta ────────────────────────────────────────────────
+httpx>=0.27          # POST direto no formulário ASP.NET (sem browser)
+
+# ── Manipulação de dados ───────────────────────────────────
+pandas>=2.0
+lxml>=5.0            # pd.read_html — parse das tabelas HTML
+openpyxl>=3.1        # escrita de .xlsx multi-aba para Power BI
+
+# ── Agentes (agentes/) ─────────────────────────────────────
+anthropic>=2.0       # opcional: versão futura dos agentes com Claude API
+openai>=1.0          # cliente compatível: agente analista (Groq) e benchmark de modelos gratuitos
+
+# ── Opcional: ainda útil para debug manual ─────────────────
+# playwright>=1.44
+
+# ── Opcional: banco analítico ──────────────────────────────
+# duckdb>=0.10

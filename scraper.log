@@ -1,0 +1,964 @@
+12:17:08  INFO      🚀 Iniciando: 1 LOBs × 1 anos = 1 consultas
+12:17:08  INFO      [01/1]  RCG / 2024
+12:17:08  INFO        GET  formulário  (tentativa 1)
+12:17:08  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:17:08  INFO        POST RCG 2024  (1 ramos)
+12:17:33  INFO      🚀 Iniciando: 1 LOBs × 1 anos = 1 consultas
+12:17:34  INFO      [01/1]  RCG / 2024
+12:17:34  INFO        GET  formulário  (tentativa 1)
+12:17:34  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:17:34  INFO        POST RCG 2024  (1 ramos)
+12:18:45  INFO      🚀 Iniciando: 1 LOBs × 1 anos = 1 consultas
+12:18:45  INFO      [01/1]  RCG / 2024
+12:18:45  INFO        GET  formulário  (tentativa 1)
+12:18:45  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:18:45  INFO        POST RCG 2024  (1 ramos)
+12:18:45  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:18:45  WARNING     ⚠  Tabela não encontrada em RCG/2024 – site pode ter bloqueado.
+12:18:45  INFO        Aguardando 37s antes de tentar novamente...
+12:19:22  INFO        GET  formulário  (tentativa 2)
+12:19:23  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:19:23  INFO        POST RCG 2024  (1 ramos)
+12:19:23  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:19:23  WARNING     ⚠  Tabela não encontrada em RCG/2024 – site pode ter bloqueado.
+12:19:23  INFO        Aguardando 34s antes de tentar novamente...
+12:19:56  INFO        GET  formulário  (tentativa 3)
+12:19:56  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:19:56  INFO        POST RCG 2024  (1 ramos)
+12:19:56  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:19:56  WARNING     ⚠  Tabela não encontrada em RCG/2024 – site pode ter bloqueado.
+12:19:56  ERROR       ✗ Falhou todas as tentativas: RCG/2024
+12:19:56  ERROR       ✗ Pulando RCG/2024
+12:20:21  ERROR     ❌ Nenhum dado coletado!
+12:20:21  ERROR     Nenhum dado disponível para gerar Excel.
+12:21:57  INFO      🚀 Iniciando: 1 LOBs × 1 anos = 1 consultas
+12:21:57  INFO      [01/1]  RCG / 2024
+12:21:57  INFO        GET  formulário  (tentativa 1)
+12:21:57  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:21:57  INFO        POST RCG 2024  (1 ramos)
+12:21:58  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:21:58  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:21:58  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2024.html
+12:21:58  INFO        ✓   67 linhas parseadas  (RCG/2024)
+12:21:58  INFO        ⌛ Aguardando 4.6s...
+12:22:03  INFO      
+✅ Total coletado: 67 linhas
+12:22:03  INFO      💾 CSV salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\clean\fato_ses.csv
+12:22:04  INFO      📊 Excel salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\excel\fato_ses.xlsx
+12:22:04  INFO      🏁 Concluído!
+12:22:14  INFO      🚀 Iniciando: 2 LOBs × 1 anos = 2 consultas
+12:22:15  INFO      [01/2]  Transportes / 2024
+12:22:15  INFO        GET  formulário  (tentativa 1)
+12:22:15  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:22:15  INFO        POST Transportes 2024  (9 ramos)
+12:22:15  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:22:15  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:22:15  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2024.html
+12:22:15  INFO        ✓   57 linhas parseadas  (Transportes/2024)
+12:22:15  INFO        ⌛ Aguardando 6.2s...
+12:22:22  INFO      [02/2]  Garantia / 2024
+12:22:22  INFO        GET  formulário  (tentativa 1)
+12:22:22  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:22:22  INFO        POST Garantia 2024  (2 ramos)
+12:22:22  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:22:22  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:22:22  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2024.html
+12:22:22  INFO        ✓   62 linhas parseadas  (Garantia/2024)
+12:22:22  INFO        ⌛ Aguardando 11.6s...
+12:22:34  INFO      
+✅ Total coletado: 119 linhas
+12:22:34  INFO      💾 CSV salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\clean\fato_ses.csv
+12:22:35  INFO      📊 Excel salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\excel\fato_ses.xlsx
+12:22:35  INFO      🏁 Concluído!
+12:22:49  INFO      🚀 Iniciando: 5 LOBs × 6 anos = 30 consultas
+12:22:49  INFO      [01/30]  RCG / 2020
+12:22:49  INFO        GET  formulário  (tentativa 1)
+12:22:49  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:22:49  INFO        POST RCG 2020  (1 ramos)
+12:23:04  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:05  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:05  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2020.html
+12:23:05  INFO        ✓   71 linhas parseadas  (RCG/2020)
+12:23:05  INFO        ⌛ Aguardando 7.4s...
+12:23:12  INFO      [02/30]  RCG / 2021
+12:23:12  INFO        GET  formulário  (tentativa 1)
+12:23:12  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:23:12  INFO        POST RCG 2021  (1 ramos)
+12:23:13  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:13  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:13  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2021.html
+12:23:13  INFO        ✓   69 linhas parseadas  (RCG/2021)
+12:23:13  INFO        ⌛ Aguardando 10.3s...
+12:23:23  INFO      [03/30]  RCG / 2022
+12:23:23  INFO        GET  formulário  (tentativa 1)
+12:23:23  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:23:23  INFO        POST RCG 2022  (1 ramos)
+12:23:24  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:24  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:24  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2022.html
+12:23:24  INFO        ✓   67 linhas parseadas  (RCG/2022)
+12:23:24  INFO        ⌛ Aguardando 6.0s...
+12:23:30  INFO      [04/30]  RCG / 2023
+12:23:30  INFO        GET  formulário  (tentativa 1)
+12:23:30  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:23:30  INFO        POST RCG 2023  (1 ramos)
+12:23:30  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:30  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:30  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2023.html
+12:23:30  INFO        ✓   63 linhas parseadas  (RCG/2023)
+12:23:30  INFO        ⌛ Aguardando 8.2s...
+12:23:39  INFO      [05/30]  RCG / 2024
+12:23:39  INFO        ► Cache encontrado: 2024.html
+12:23:39  INFO        ✓   67 linhas parseadas  (RCG/2024)
+12:23:39  INFO        ⌛ Aguardando 4.4s...
+12:23:43  INFO      [06/30]  RCG / 2025
+12:23:43  INFO        GET  formulário  (tentativa 1)
+12:23:43  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:23:43  INFO        POST RCG 2025  (1 ramos)
+12:23:44  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:44  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2025.html
+12:23:44  INFO        ✓   68 linhas parseadas  (RCG/2025)
+12:23:44  INFO        ⌛ Aguardando 6.7s...
+12:23:51  INFO      [07/30]  EO / 2020
+12:23:51  INFO        GET  formulário  (tentativa 1)
+12:23:51  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:23:51  INFO        POST EO 2020  (1 ramos)
+12:23:53  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:53  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:53  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2020.html
+12:23:53  INFO        ✓   61 linhas parseadas  (EO/2020)
+12:23:53  INFO        ⌛ Aguardando 5.8s...
+12:23:59  INFO      [08/30]  EO / 2021
+12:23:59  INFO        GET  formulário  (tentativa 1)
+12:23:59  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:23:59  INFO        POST EO 2021  (1 ramos)
+12:23:59  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:23:59  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:23:59  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2021.html
+12:23:59  INFO        ✓   61 linhas parseadas  (EO/2021)
+12:23:59  INFO        ⌛ Aguardando 4.5s...
+12:24:04  INFO      [09/30]  EO / 2022
+12:24:04  INFO        GET  formulário  (tentativa 1)
+12:24:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:24:04  INFO        POST EO 2022  (1 ramos)
+12:24:04  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:24:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:24:04  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2022.html
+12:24:04  INFO        ✓   59 linhas parseadas  (EO/2022)
+12:24:04  INFO        ⌛ Aguardando 4.9s...
+12:24:09  INFO      [10/30]  EO / 2023
+12:24:09  INFO        GET  formulário  (tentativa 1)
+12:24:09  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:24:09  INFO        POST EO 2023  (1 ramos)
+12:24:09  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:24:09  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:24:09  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2023.html
+12:24:10  INFO        ✓   56 linhas parseadas  (EO/2023)
+12:24:10  INFO        ⏸  Pausa longa: 43s
+12:24:10  INFO        ⌛ Aguardando 42.6s...
+12:24:52  INFO      [11/30]  EO / 2024
+12:24:52  INFO        GET  formulário  (tentativa 1)
+12:24:52  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:24:53  INFO        POST EO 2024  (1 ramos)
+12:24:54  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:24:55  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:24:55  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2024.html
+12:24:55  INFO        ✓   60 linhas parseadas  (EO/2024)
+12:24:55  INFO        ⌛ Aguardando 8.5s...
+12:25:04  INFO      [12/30]  EO / 2025
+12:25:04  INFO        GET  formulário  (tentativa 1)
+12:25:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:04  INFO        POST EO 2025  (1 ramos)
+12:25:04  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:04  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2025.html
+12:25:04  INFO        ✓   62 linhas parseadas  (EO/2025)
+12:25:04  INFO        ⌛ Aguardando 5.9s...
+12:25:10  INFO      [13/30]  Empresarial / 2020
+12:25:10  INFO        GET  formulário  (tentativa 1)
+12:25:10  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:11  INFO        POST Empresarial 2020  (1 ramos)
+12:25:11  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:11  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:11  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2020.html
+12:25:11  INFO        ✓   67 linhas parseadas  (Empresarial/2020)
+12:25:11  INFO        ⌛ Aguardando 7.0s...
+12:25:18  INFO      [14/30]  Empresarial / 2021
+12:25:18  INFO        GET  formulário  (tentativa 1)
+12:25:19  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:19  INFO        POST Empresarial 2021  (1 ramos)
+12:25:24  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:24  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:24  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2021.html
+12:25:24  INFO        ✓   67 linhas parseadas  (Empresarial/2021)
+12:25:24  INFO        ⌛ Aguardando 4.9s...
+12:25:29  INFO      [15/30]  Empresarial / 2022
+12:25:29  INFO        GET  formulário  (tentativa 1)
+12:25:29  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:29  INFO        POST Empresarial 2022  (1 ramos)
+12:25:29  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:29  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:29  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2022.html
+12:25:30  INFO        ✓   67 linhas parseadas  (Empresarial/2022)
+12:25:30  INFO        ⌛ Aguardando 8.3s...
+12:25:38  INFO      [16/30]  Empresarial / 2023
+12:25:38  INFO        GET  formulário  (tentativa 1)
+12:25:38  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:38  INFO        POST Empresarial 2023  (1 ramos)
+12:25:38  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:38  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:38  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2023.html
+12:25:39  INFO        ✓   67 linhas parseadas  (Empresarial/2023)
+12:25:39  INFO        ⌛ Aguardando 10.3s...
+12:25:49  INFO      [17/30]  Empresarial / 2024
+12:25:49  INFO        GET  formulário  (tentativa 1)
+12:25:49  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:49  INFO        POST Empresarial 2024  (1 ramos)
+12:25:49  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:49  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:49  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2024.html
+12:25:50  INFO        ✓   71 linhas parseadas  (Empresarial/2024)
+12:25:50  INFO        ⌛ Aguardando 4.1s...
+12:25:54  INFO      [18/30]  Empresarial / 2025
+12:25:54  INFO        GET  formulário  (tentativa 1)
+12:25:54  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:54  INFO        POST Empresarial 2025  (1 ramos)
+12:25:54  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:54  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:54  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2025.html
+12:25:54  INFO        ✓   72 linhas parseadas  (Empresarial/2025)
+12:25:54  INFO        ⌛ Aguardando 4.1s...
+12:25:58  INFO      [19/30]  Transportes / 2020
+12:25:58  INFO        GET  formulário  (tentativa 1)
+12:25:59  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:25:59  INFO        POST Transportes 2020  (9 ramos)
+12:25:59  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:25:59  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:25:59  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2020.html
+12:25:59  INFO        ✓   65 linhas parseadas  (Transportes/2020)
+12:25:59  INFO        ⌛ Aguardando 4.1s...
+12:26:03  INFO      [20/30]  Transportes / 2021
+12:26:03  INFO        GET  formulário  (tentativa 1)
+12:26:03  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:26:03  INFO        POST Transportes 2021  (9 ramos)
+12:26:03  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:26:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:26:04  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2021.html
+12:26:04  INFO        ✓   63 linhas parseadas  (Transportes/2021)
+12:26:04  INFO        ⏸  Pausa longa: 36s
+12:26:04  INFO        ⌛ Aguardando 36.2s...
+12:26:40  INFO      [21/30]  Transportes / 2022
+12:26:40  INFO        GET  formulário  (tentativa 1)
+12:26:40  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:26:40  INFO        POST Transportes 2022  (9 ramos)
+12:26:41  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:26:41  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:26:41  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2022.html
+12:26:41  INFO        ✓   61 linhas parseadas  (Transportes/2022)
+12:26:41  INFO        ⌛ Aguardando 7.1s...
+12:26:48  INFO      [22/30]  Transportes / 2023
+12:26:48  INFO        GET  formulário  (tentativa 1)
+12:26:48  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:26:48  INFO        POST Transportes 2023  (9 ramos)
+12:26:49  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:26:49  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:26:49  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2023.html
+12:26:49  INFO        ✓   55 linhas parseadas  (Transportes/2023)
+12:26:49  INFO        ⌛ Aguardando 5.7s...
+12:26:55  INFO      [23/30]  Transportes / 2024
+12:26:55  INFO        ► Cache encontrado: 2024.html
+12:26:55  INFO        ✓   57 linhas parseadas  (Transportes/2024)
+12:26:55  INFO        ⌛ Aguardando 9.2s...
+12:27:04  INFO      [24/30]  Transportes / 2025
+12:27:04  INFO        GET  formulário  (tentativa 1)
+12:27:23  ERROR       ✗ Erro HTTP: [WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo host remoto
+12:27:43  INFO        GET  formulário  (tentativa 2)
+12:27:43  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:27:43  INFO        POST Transportes 2025  (9 ramos)
+12:27:43  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:27:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:27:44  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2025.html
+12:27:44  INFO        ✓   59 linhas parseadas  (Transportes/2025)
+12:27:44  INFO        ⌛ Aguardando 8.6s...
+12:27:53  INFO      [25/30]  Garantia / 2020
+12:27:53  INFO        GET  formulário  (tentativa 1)
+12:27:53  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:27:53  INFO        POST Garantia 2020  (2 ramos)
+12:27:53  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:27:53  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:27:53  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2020.html
+12:27:54  INFO        ✓   58 linhas parseadas  (Garantia/2020)
+12:27:54  INFO        ⌛ Aguardando 9.7s...
+12:28:03  INFO      [26/30]  Garantia / 2021
+12:28:03  INFO        GET  formulário  (tentativa 1)
+12:28:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:28:04  INFO        POST Garantia 2021  (2 ramos)
+12:28:25  ERROR       ✗ Erro HTTP: [WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo host remoto
+12:28:42  INFO        GET  formulário  (tentativa 2)
+12:28:43  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:28:43  INFO        POST Garantia 2021  (2 ramos)
+12:28:43  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:28:43  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:28:43  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2021.html
+12:28:43  INFO        ✓   58 linhas parseadas  (Garantia/2021)
+12:28:43  INFO        ⌛ Aguardando 7.3s...
+12:28:50  INFO      [27/30]  Garantia / 2022
+12:28:50  INFO        GET  formulário  (tentativa 1)
+12:28:50  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:28:50  INFO        POST Garantia 2022  (2 ramos)
+12:28:51  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:28:51  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:28:51  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2022.html
+12:28:51  INFO        ✓   57 linhas parseadas  (Garantia/2022)
+12:28:51  INFO        ⌛ Aguardando 11.4s...
+12:29:02  INFO      [28/30]  Garantia / 2023
+12:29:02  INFO        GET  formulário  (tentativa 1)
+12:29:02  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:29:02  INFO        POST Garantia 2023  (2 ramos)
+12:29:03  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:29:03  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:29:03  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2023.html
+12:29:03  INFO        ✓   57 linhas parseadas  (Garantia/2023)
+12:29:03  INFO        ⌛ Aguardando 4.2s...
+12:29:07  INFO      [29/30]  Garantia / 2024
+12:29:07  INFO        ► Cache encontrado: 2024.html
+12:29:07  INFO        ✓   62 linhas parseadas  (Garantia/2024)
+12:29:07  INFO        ⌛ Aguardando 11.8s...
+12:29:19  INFO      [30/30]  Garantia / 2025
+12:29:19  INFO        GET  formulário  (tentativa 1)
+12:29:19  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+12:29:19  INFO        POST Garantia 2025  (2 ramos)
+12:29:20  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+12:29:20  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+12:29:20  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2025.html
+12:29:20  INFO        ✓   67 linhas parseadas  (Garantia/2025)
+12:29:20  INFO        ⏸  Pausa longa: 40s
+12:29:20  INFO        ⌛ Aguardando 40.5s...
+12:30:00  INFO      
+✅ Total coletado: 1,894 linhas
+12:30:00  INFO      💾 CSV salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\clean\fato_ses.csv
+12:30:06  INFO      📊 Excel salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\excel\fato_ses.xlsx
+12:30:06  INFO      🏁 Concluído!
+13:30:40  INFO      🚀 Iniciando: 5 LOBs × 6 anos = 30 consultas
+13:30:40  INFO      [01/30]  RCG / 2020
+13:30:40  INFO        GET  formulário  (tentativa 1)
+13:30:40  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:30:40  INFO        POST RCG 2020  (1 ramos)
+13:30:56  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:30:56  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:30:56  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2020.html
+13:30:56  INFO        ✓   71 linhas parseadas  (RCG/2020)
+13:30:56  INFO        ⌛ Aguardando 11.7s...
+13:31:08  INFO      [02/30]  RCG / 2021
+13:31:08  INFO        GET  formulário  (tentativa 1)
+13:31:08  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:31:08  INFO        POST RCG 2021  (1 ramos)
+13:31:16  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:31:16  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:31:16  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2021.html
+13:31:16  INFO        ✓   69 linhas parseadas  (RCG/2021)
+13:31:16  INFO        ⌛ Aguardando 7.0s...
+13:31:23  INFO      [03/30]  RCG / 2022
+13:31:23  INFO        GET  formulário  (tentativa 1)
+13:31:25  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:31:25  INFO        POST RCG 2022  (1 ramos)
+13:31:28  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:31:28  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:31:28  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2022.html
+13:31:28  INFO        ✓   67 linhas parseadas  (RCG/2022)
+13:31:28  INFO        ⌛ Aguardando 4.4s...
+13:31:32  INFO      [04/30]  RCG / 2023
+13:31:32  INFO        GET  formulário  (tentativa 1)
+13:31:33  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:31:33  INFO        POST RCG 2023  (1 ramos)
+13:31:33  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:31:33  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:31:33  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2023.html
+13:31:34  INFO        ✓   63 linhas parseadas  (RCG/2023)
+13:31:34  INFO        ⌛ Aguardando 6.8s...
+13:31:40  INFO      [05/30]  RCG / 2024
+13:31:40  INFO        GET  formulário  (tentativa 1)
+13:31:43  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:31:43  INFO        POST RCG 2024  (1 ramos)
+13:32:02  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:32:03  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:32:03  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2024.html
+13:32:03  INFO        ✓   67 linhas parseadas  (RCG/2024)
+13:32:03  INFO        ⌛ Aguardando 5.1s...
+13:32:08  INFO      [06/30]  RCG / 2025
+13:32:08  INFO        GET  formulário  (tentativa 1)
+13:32:09  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:32:09  INFO        POST RCG 2025  (1 ramos)
+13:32:13  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:32:13  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:32:13  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2025.html
+13:32:13  INFO        ✓   68 linhas parseadas  (RCG/2025)
+13:32:13  INFO        ⌛ Aguardando 5.9s...
+13:32:19  INFO      [07/30]  EO / 2020
+13:32:19  INFO        GET  formulário  (tentativa 1)
+13:32:19  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:32:19  INFO        POST EO 2020  (1 ramos)
+13:32:20  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:32:20  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:32:20  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2020.html
+13:32:20  INFO        ✓   61 linhas parseadas  (EO/2020)
+13:32:20  INFO        ⌛ Aguardando 7.9s...
+13:32:28  INFO      [08/30]  EO / 2021
+13:32:28  INFO        GET  formulário  (tentativa 1)
+13:32:28  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:32:28  INFO        POST EO 2021  (1 ramos)
+13:32:28  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:32:28  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:32:28  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2021.html
+13:32:29  INFO        ✓   61 linhas parseadas  (EO/2021)
+13:32:29  INFO        ⌛ Aguardando 7.0s...
+13:32:36  INFO      [09/30]  EO / 2022
+13:32:36  INFO        GET  formulário  (tentativa 1)
+13:32:36  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:32:36  INFO        POST EO 2022  (1 ramos)
+13:32:36  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:32:36  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:32:36  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2022.html
+13:32:37  INFO        ✓   59 linhas parseadas  (EO/2022)
+13:32:37  INFO        ⌛ Aguardando 10.0s...
+13:32:47  INFO      [10/30]  EO / 2023
+13:32:47  INFO        GET  formulário  (tentativa 1)
+13:32:47  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:32:47  INFO        POST EO 2023  (1 ramos)
+13:32:47  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:32:47  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:32:47  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2023.html
+13:32:47  INFO        ✓   56 linhas parseadas  (EO/2023)
+13:32:47  INFO        ⏸  Pausa longa: 34s
+13:32:47  INFO        ⌛ Aguardando 34.2s...
+13:33:21  INFO      [11/30]  EO / 2024
+13:33:21  INFO        GET  formulário  (tentativa 1)
+13:33:22  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:33:22  INFO        POST EO 2024  (1 ramos)
+13:33:22  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:33:22  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:33:22  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2024.html
+13:33:22  INFO        ✓   60 linhas parseadas  (EO/2024)
+13:33:22  INFO        ⌛ Aguardando 7.6s...
+13:33:30  INFO      [12/30]  EO / 2025
+13:33:30  INFO        GET  formulário  (tentativa 1)
+13:33:30  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:33:30  INFO        POST EO 2025  (1 ramos)
+13:33:30  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:33:30  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:33:30  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2025.html
+13:33:31  INFO        ✓   62 linhas parseadas  (EO/2025)
+13:33:31  INFO        ⌛ Aguardando 7.1s...
+13:33:38  INFO      [13/30]  Empresarial / 2020
+13:33:38  INFO        GET  formulário  (tentativa 1)
+13:33:38  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:33:38  INFO        POST Empresarial 2020  (1 ramos)
+13:33:38  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:33:38  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:33:38  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2020.html
+13:33:38  INFO        ✓   67 linhas parseadas  (Empresarial/2020)
+13:33:38  INFO        ⌛ Aguardando 7.1s...
+13:33:45  INFO      [14/30]  Empresarial / 2021
+13:33:45  INFO        GET  formulário  (tentativa 1)
+13:33:46  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:33:46  INFO        POST Empresarial 2021  (1 ramos)
+13:33:53  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:33:53  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:33:53  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2021.html
+13:33:53  INFO        ✓   67 linhas parseadas  (Empresarial/2021)
+13:33:53  INFO        ⌛ Aguardando 8.7s...
+13:34:02  INFO      [15/30]  Empresarial / 2022
+13:34:02  INFO        GET  formulário  (tentativa 1)
+13:34:02  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:34:02  INFO        POST Empresarial 2022  (1 ramos)
+13:34:03  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:34:03  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:34:03  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2022.html
+13:34:04  INFO        ✓   67 linhas parseadas  (Empresarial/2022)
+13:34:04  INFO        ⌛ Aguardando 5.3s...
+13:34:09  INFO      [16/30]  Empresarial / 2023
+13:34:09  INFO        GET  formulário  (tentativa 1)
+13:34:09  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:34:09  INFO        POST Empresarial 2023  (1 ramos)
+13:34:09  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:34:09  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:34:09  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2023.html
+13:34:10  INFO        ✓   67 linhas parseadas  (Empresarial/2023)
+13:34:10  INFO        ⌛ Aguardando 10.1s...
+13:34:20  INFO      [17/30]  Empresarial / 2024
+13:34:20  INFO        GET  formulário  (tentativa 1)
+13:34:21  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:34:21  INFO        POST Empresarial 2024  (1 ramos)
+13:34:24  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:34:24  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:34:24  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2024.html
+13:34:24  INFO        ✓   71 linhas parseadas  (Empresarial/2024)
+13:34:24  INFO        ⌛ Aguardando 8.9s...
+13:34:33  INFO      [18/30]  Empresarial / 2025
+13:34:33  INFO        GET  formulário  (tentativa 1)
+13:34:33  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:34:33  INFO        POST Empresarial 2025  (1 ramos)
+13:34:33  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:34:34  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:34:34  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2025.html
+13:34:34  INFO        ✓   72 linhas parseadas  (Empresarial/2025)
+13:34:34  INFO        ⌛ Aguardando 9.7s...
+13:34:44  INFO      [19/30]  Transportes / 2020
+13:34:44  INFO        GET  formulário  (tentativa 1)
+13:34:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:34:44  INFO        POST Transportes 2020  (9 ramos)
+13:34:44  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:34:45  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:34:45  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2020.html
+13:34:45  INFO        ✓   65 linhas parseadas  (Transportes/2020)
+13:34:45  INFO        ⌛ Aguardando 8.6s...
+13:34:53  INFO      [20/30]  Transportes / 2021
+13:34:53  INFO        GET  formulário  (tentativa 1)
+13:34:54  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:34:54  INFO        POST Transportes 2021  (9 ramos)
+13:34:54  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:34:54  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:34:54  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2021.html
+13:34:54  INFO        ✓   63 linhas parseadas  (Transportes/2021)
+13:34:54  INFO        ⏸  Pausa longa: 38s
+13:34:54  INFO        ⌛ Aguardando 37.5s...
+13:35:32  INFO      [21/30]  Transportes / 2022
+13:35:32  INFO        GET  formulário  (tentativa 1)
+13:35:32  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:35:32  INFO        POST Transportes 2022  (9 ramos)
+13:35:32  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:35:32  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:35:32  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2022.html
+13:35:32  INFO        ✓   61 linhas parseadas  (Transportes/2022)
+13:35:32  INFO        ⌛ Aguardando 6.1s...
+13:35:39  INFO      [22/30]  Transportes / 2023
+13:35:39  INFO        GET  formulário  (tentativa 1)
+13:35:39  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:35:39  INFO        POST Transportes 2023  (9 ramos)
+13:35:58  ERROR       ✗ Erro HTTP: [WinError 10054] Foi forçado o cancelamento de uma conexão existente pelo host remoto
+13:36:17  INFO        GET  formulário  (tentativa 2)
+13:36:18  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:36:18  INFO        POST Transportes 2023  (9 ramos)
+13:36:32  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:36:32  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:36:32  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2023.html
+13:36:33  INFO        ✓   55 linhas parseadas  (Transportes/2023)
+13:36:33  INFO        ⌛ Aguardando 7.5s...
+13:36:40  INFO      [23/30]  Transportes / 2024
+13:36:40  INFO        GET  formulário  (tentativa 1)
+13:36:40  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:36:40  INFO        POST Transportes 2024  (9 ramos)
+13:36:41  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:36:41  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:36:41  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2024.html
+13:36:41  INFO        ✓   57 linhas parseadas  (Transportes/2024)
+13:36:41  INFO        ⌛ Aguardando 10.3s...
+13:36:51  INFO      [24/30]  Transportes / 2025
+13:36:51  INFO        GET  formulário  (tentativa 1)
+13:36:51  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:36:51  INFO        POST Transportes 2025  (9 ramos)
+13:36:52  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:36:52  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:36:52  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2025.html
+13:36:52  INFO        ✓   59 linhas parseadas  (Transportes/2025)
+13:36:52  INFO        ⌛ Aguardando 7.5s...
+13:37:00  INFO      [25/30]  Garantia / 2020
+13:37:00  INFO        GET  formulário  (tentativa 1)
+13:37:00  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:37:00  INFO        POST Garantia 2020  (2 ramos)
+13:37:02  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:37:02  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:37:02  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2020.html
+13:37:02  INFO        ✓   58 linhas parseadas  (Garantia/2020)
+13:37:02  INFO        ⌛ Aguardando 9.7s...
+13:37:12  INFO      [26/30]  Garantia / 2021
+13:37:12  INFO        GET  formulário  (tentativa 1)
+13:37:12  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:37:12  INFO        POST Garantia 2021  (2 ramos)
+13:37:18  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:37:18  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:37:18  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2021.html
+13:37:18  INFO        ✓   58 linhas parseadas  (Garantia/2021)
+13:37:18  INFO        ⌛ Aguardando 8.1s...
+13:37:26  INFO      [27/30]  Garantia / 2022
+13:37:26  INFO        GET  formulário  (tentativa 1)
+13:37:27  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:37:27  INFO        POST Garantia 2022  (2 ramos)
+13:37:27  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:37:27  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:37:27  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2022.html
+13:37:27  INFO        ✓   57 linhas parseadas  (Garantia/2022)
+13:37:27  INFO        ⌛ Aguardando 6.7s...
+13:37:34  INFO      [28/30]  Garantia / 2023
+13:37:34  INFO        GET  formulário  (tentativa 1)
+13:37:34  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:37:34  INFO        POST Garantia 2023  (2 ramos)
+13:37:34  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:37:34  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:37:34  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2023.html
+13:37:34  INFO        ✓   57 linhas parseadas  (Garantia/2023)
+13:37:34  INFO        ⌛ Aguardando 4.6s...
+13:37:39  INFO      [29/30]  Garantia / 2024
+13:37:39  INFO        GET  formulário  (tentativa 1)
+13:37:39  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:37:39  INFO        POST Garantia 2024  (2 ramos)
+13:37:39  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:37:39  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:37:39  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2024.html
+13:37:40  INFO        ✓   62 linhas parseadas  (Garantia/2024)
+13:37:40  INFO        ⌛ Aguardando 4.3s...
+13:37:44  INFO      [30/30]  Garantia / 2025
+13:37:44  INFO        GET  formulário  (tentativa 1)
+13:37:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+13:37:44  INFO        POST Garantia 2025  (2 ramos)
+13:37:44  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+13:37:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+13:37:44  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2025.html
+13:37:44  INFO        ✓   67 linhas parseadas  (Garantia/2025)
+13:37:44  INFO        ⏸  Pausa longa: 41s
+13:37:44  INFO        ⌛ Aguardando 40.8s...
+13:38:25  INFO      
+✅ Total coletado: 1,894 linhas
+13:38:25  INFO      💾 CSV salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\clean\fato_ses.csv
+13:38:31  INFO      📊 Excel salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\excel\fato_ses.xlsx
+13:38:31  INFO      🏁 Concluído!
+14:32:06  INFO        ✓   71 linhas parseadas  (RCG/2020)
+14:32:06  INFO        ✓   69 linhas parseadas  (RCG/2021)
+14:32:06  INFO        ✓   67 linhas parseadas  (RCG/2022)
+14:32:06  INFO        ✓   63 linhas parseadas  (RCG/2023)
+14:32:06  INFO        ✓   67 linhas parseadas  (RCG/2024)
+14:32:06  INFO        ✓   68 linhas parseadas  (RCG/2025)
+14:32:06  INFO        ✓   61 linhas parseadas  (EO/2020)
+14:32:07  INFO        ✓   61 linhas parseadas  (EO/2021)
+14:32:07  INFO        ✓   59 linhas parseadas  (EO/2022)
+14:32:07  INFO        ✓   56 linhas parseadas  (EO/2023)
+14:32:07  INFO        ✓   60 linhas parseadas  (EO/2024)
+14:32:07  INFO        ✓   62 linhas parseadas  (EO/2025)
+14:32:07  INFO        ✓   67 linhas parseadas  (Empresarial/2020)
+14:32:07  INFO        ✓   67 linhas parseadas  (Empresarial/2021)
+14:32:07  INFO        ✓   67 linhas parseadas  (Empresarial/2022)
+14:32:07  INFO        ✓   67 linhas parseadas  (Empresarial/2023)
+14:32:07  INFO        ✓   71 linhas parseadas  (Empresarial/2024)
+14:32:07  INFO        ✓   72 linhas parseadas  (Empresarial/2025)
+14:32:07  INFO        ✓   65 linhas parseadas  (Transportes/2020)
+14:32:07  INFO        ✓   63 linhas parseadas  (Transportes/2021)
+14:32:07  INFO        ✓   61 linhas parseadas  (Transportes/2022)
+14:32:08  INFO        ✓   55 linhas parseadas  (Transportes/2023)
+14:32:08  INFO        ✓   57 linhas parseadas  (Transportes/2024)
+14:32:08  INFO        ✓   59 linhas parseadas  (Transportes/2025)
+14:32:08  INFO        ✓   58 linhas parseadas  (Garantia/2020)
+14:32:08  INFO        ✓   58 linhas parseadas  (Garantia/2021)
+14:32:08  INFO        ✓   57 linhas parseadas  (Garantia/2022)
+14:32:08  INFO        ✓   57 linhas parseadas  (Garantia/2023)
+14:32:08  INFO        ✓   62 linhas parseadas  (Garantia/2024)
+14:32:08  INFO        ✓   67 linhas parseadas  (Garantia/2025)
+14:33:12  INFO        ✓   70 linhas parseadas  (RCG/2020)
+14:33:12  INFO        ✓   68 linhas parseadas  (RCG/2021)
+14:33:12  INFO        ✓   66 linhas parseadas  (RCG/2022)
+14:33:12  INFO        ✓   62 linhas parseadas  (RCG/2023)
+14:33:12  INFO        ✓   66 linhas parseadas  (RCG/2024)
+14:33:13  INFO        ✓   67 linhas parseadas  (RCG/2025)
+14:33:13  INFO        ✓   60 linhas parseadas  (EO/2020)
+14:33:13  INFO        ✓   60 linhas parseadas  (EO/2021)
+14:33:13  INFO        ✓   58 linhas parseadas  (EO/2022)
+14:33:13  INFO        ✓   55 linhas parseadas  (EO/2023)
+14:33:13  INFO        ✓   59 linhas parseadas  (EO/2024)
+14:33:13  INFO        ✓   61 linhas parseadas  (EO/2025)
+14:33:13  INFO        ✓   66 linhas parseadas  (Empresarial/2020)
+14:33:13  INFO        ✓   66 linhas parseadas  (Empresarial/2021)
+14:33:13  INFO        ✓   66 linhas parseadas  (Empresarial/2022)
+14:33:13  INFO        ✓   66 linhas parseadas  (Empresarial/2023)
+14:33:13  INFO        ✓   70 linhas parseadas  (Empresarial/2024)
+14:33:13  INFO        ✓   71 linhas parseadas  (Empresarial/2025)
+14:33:13  INFO        ✓   64 linhas parseadas  (Transportes/2020)
+14:33:13  INFO        ✓   62 linhas parseadas  (Transportes/2021)
+14:33:13  INFO        ✓   60 linhas parseadas  (Transportes/2022)
+14:33:13  INFO        ✓   54 linhas parseadas  (Transportes/2023)
+14:33:13  INFO        ✓   56 linhas parseadas  (Transportes/2024)
+14:33:13  INFO        ✓   58 linhas parseadas  (Transportes/2025)
+14:33:13  INFO        ✓   57 linhas parseadas  (Garantia/2020)
+14:33:13  INFO        ✓   57 linhas parseadas  (Garantia/2021)
+14:33:13  INFO        ✓   56 linhas parseadas  (Garantia/2022)
+14:33:14  INFO        ✓   56 linhas parseadas  (Garantia/2023)
+14:33:14  INFO        ✓   61 linhas parseadas  (Garantia/2024)
+14:33:14  INFO        ✓   66 linhas parseadas  (Garantia/2025)
+15:09:12  INFO      🚀 Iniciando: 5 LOBs × 6 anos = 30 consultas
+15:09:12  INFO      [01/30]  RCG / 2020
+15:09:12  INFO        GET  formulário  (tentativa 1)
+15:09:12  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:09:12  INFO        POST RCG 2020  (1 ramos)
+15:09:12  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:09:13  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:09:13  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2020.html
+15:09:13  INFO        ✓   70 linhas parseadas  (RCG/2020)
+15:09:13  INFO        ⌛ Aguardando 9.3s...
+15:09:22  INFO      [02/30]  RCG / 2021
+15:09:22  INFO        GET  formulário  (tentativa 1)
+15:09:22  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:09:22  INFO        POST RCG 2021  (1 ramos)
+15:09:22  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:09:23  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:09:23  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2021.html
+15:09:23  INFO        ✓   68 linhas parseadas  (RCG/2021)
+15:09:23  INFO        ⌛ Aguardando 5.6s...
+15:09:28  INFO      [03/30]  RCG / 2022
+15:09:28  INFO        GET  formulário  (tentativa 1)
+15:09:28  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:09:28  INFO        POST RCG 2022  (1 ramos)
+15:09:28  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:09:29  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:09:29  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2022.html
+15:09:29  INFO        ✓   66 linhas parseadas  (RCG/2022)
+15:09:29  INFO        ⌛ Aguardando 6.3s...
+15:09:35  INFO      [04/30]  RCG / 2023
+15:09:35  INFO        GET  formulário  (tentativa 1)
+15:09:35  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:09:35  INFO        POST RCG 2023  (1 ramos)
+15:09:35  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:09:35  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:09:35  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2023.html
+15:09:35  INFO        ✓   62 linhas parseadas  (RCG/2023)
+15:09:35  INFO        ⌛ Aguardando 10.4s...
+15:09:46  INFO      [05/30]  RCG / 2024
+15:09:46  INFO        GET  formulário  (tentativa 1)
+15:09:46  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:09:46  INFO        POST RCG 2024  (1 ramos)
+15:09:46  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:09:46  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:09:46  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2024.html
+15:09:46  INFO        ✓   66 linhas parseadas  (RCG/2024)
+15:09:46  INFO        ⌛ Aguardando 8.2s...
+15:09:54  INFO      [06/30]  RCG / 2025
+15:09:54  INFO        GET  formulário  (tentativa 1)
+15:09:54  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:09:55  INFO        POST RCG 2025  (1 ramos)
+15:09:55  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:09:55  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:09:55  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\RCG\2025.html
+15:09:55  INFO        ✓   67 linhas parseadas  (RCG/2025)
+15:09:55  INFO        ⌛ Aguardando 6.7s...
+15:10:01  INFO      [07/30]  EO / 2020
+15:10:01  INFO        GET  formulário  (tentativa 1)
+15:10:02  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:10:02  INFO        POST EO 2020  (1 ramos)
+15:10:02  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:10:02  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:10:02  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2020.html
+15:10:02  INFO        ✓   60 linhas parseadas  (EO/2020)
+15:10:02  INFO        ⌛ Aguardando 8.6s...
+15:10:10  INFO      [08/30]  EO / 2021
+15:10:10  INFO        GET  formulário  (tentativa 1)
+15:10:11  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:10:11  INFO        POST EO 2021  (1 ramos)
+15:10:11  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:10:11  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:10:11  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2021.html
+15:10:11  INFO        ✓   60 linhas parseadas  (EO/2021)
+15:10:11  INFO        ⌛ Aguardando 10.3s...
+15:10:21  INFO      [09/30]  EO / 2022
+15:10:21  INFO        GET  formulário  (tentativa 1)
+15:10:21  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:10:21  INFO        POST EO 2022  (1 ramos)
+15:10:21  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:10:21  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:10:21  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2022.html
+15:10:21  INFO        ✓   58 linhas parseadas  (EO/2022)
+15:10:21  INFO        ⌛ Aguardando 4.0s...
+15:10:26  INFO      [10/30]  EO / 2023
+15:10:26  INFO        GET  formulário  (tentativa 1)
+15:10:26  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:10:26  INFO        POST EO 2023  (1 ramos)
+15:10:26  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:10:26  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:10:26  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2023.html
+15:10:26  INFO        ✓   55 linhas parseadas  (EO/2023)
+15:10:26  INFO        ⏸  Pausa longa: 44s
+15:10:26  INFO        ⌛ Aguardando 44.1s...
+15:11:10  INFO      [11/30]  EO / 2024
+15:11:10  INFO        GET  formulário  (tentativa 1)
+15:11:10  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:11:10  INFO        POST EO 2024  (1 ramos)
+15:11:10  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:11:10  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:11:10  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2024.html
+15:11:10  INFO        ✓   59 linhas parseadas  (EO/2024)
+15:11:10  INFO        ⌛ Aguardando 7.3s...
+15:11:18  INFO      [12/30]  EO / 2025
+15:11:18  INFO        GET  formulário  (tentativa 1)
+15:11:18  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:11:18  INFO        POST EO 2025  (1 ramos)
+15:11:18  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:11:18  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:11:18  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\EO\2025.html
+15:11:18  INFO        ✓   61 linhas parseadas  (EO/2025)
+15:11:18  INFO        ⌛ Aguardando 8.3s...
+15:11:26  INFO      [13/30]  Empresarial / 2020
+15:11:26  INFO        GET  formulário  (tentativa 1)
+15:11:26  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:11:26  INFO        POST Empresarial 2020  (1 ramos)
+15:11:27  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:11:27  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:11:27  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2020.html
+15:11:27  INFO        ✓   66 linhas parseadas  (Empresarial/2020)
+15:11:27  INFO        ⌛ Aguardando 7.4s...
+15:11:34  INFO      [14/30]  Empresarial / 2021
+15:11:34  INFO        GET  formulário  (tentativa 1)
+15:11:34  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:11:34  INFO        POST Empresarial 2021  (1 ramos)
+15:11:34  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:11:34  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:11:34  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2021.html
+15:11:34  INFO        ✓   66 linhas parseadas  (Empresarial/2021)
+15:11:34  INFO        ⌛ Aguardando 9.8s...
+15:11:44  INFO      [15/30]  Empresarial / 2022
+15:11:44  INFO        GET  formulário  (tentativa 1)
+15:11:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:11:44  INFO        POST Empresarial 2022  (1 ramos)
+15:11:44  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:11:44  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:11:44  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2022.html
+15:11:45  INFO        ✓   66 linhas parseadas  (Empresarial/2022)
+15:11:45  INFO        ⌛ Aguardando 7.3s...
+15:11:52  INFO      [16/30]  Empresarial / 2023
+15:11:52  INFO        GET  formulário  (tentativa 1)
+15:11:52  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:11:52  INFO        POST Empresarial 2023  (1 ramos)
+15:11:52  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:11:52  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:11:52  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2023.html
+15:11:52  INFO        ✓   66 linhas parseadas  (Empresarial/2023)
+15:11:52  INFO        ⌛ Aguardando 7.9s...
+15:12:00  INFO      [17/30]  Empresarial / 2024
+15:12:00  INFO        GET  formulário  (tentativa 1)
+15:12:00  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:12:00  INFO        POST Empresarial 2024  (1 ramos)
+15:12:01  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:12:01  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:12:01  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2024.html
+15:12:01  INFO        ✓   70 linhas parseadas  (Empresarial/2024)
+15:12:01  INFO        ⌛ Aguardando 10.5s...
+15:12:11  INFO      [18/30]  Empresarial / 2025
+15:12:11  INFO        GET  formulário  (tentativa 1)
+15:12:11  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:12:11  INFO        POST Empresarial 2025  (1 ramos)
+15:12:11  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:12:11  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:12:12  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Empresarial\2025.html
+15:12:12  INFO        ✓   71 linhas parseadas  (Empresarial/2025)
+15:12:12  INFO        ⌛ Aguardando 10.3s...
+15:12:22  INFO      [19/30]  Transportes / 2020
+15:12:22  INFO        GET  formulário  (tentativa 1)
+15:12:22  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:12:22  INFO        POST Transportes 2020  (9 ramos)
+15:12:22  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:12:23  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:12:23  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2020.html
+15:12:23  INFO        ✓   64 linhas parseadas  (Transportes/2020)
+15:12:23  INFO        ⌛ Aguardando 5.5s...
+15:12:29  INFO      [20/30]  Transportes / 2021
+15:12:29  INFO        GET  formulário  (tentativa 1)
+15:12:30  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:12:30  INFO        POST Transportes 2021  (9 ramos)
+15:12:30  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:12:30  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:12:30  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2021.html
+15:12:30  INFO        ✓   62 linhas parseadas  (Transportes/2021)
+15:12:30  INFO        ⏸  Pausa longa: 43s
+15:12:30  INFO        ⌛ Aguardando 42.7s...
+15:13:13  INFO      [21/30]  Transportes / 2022
+15:13:13  INFO        GET  formulário  (tentativa 1)
+15:13:13  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:13:13  INFO        POST Transportes 2022  (9 ramos)
+15:13:13  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:13:13  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:13:13  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2022.html
+15:13:13  INFO        ✓   60 linhas parseadas  (Transportes/2022)
+15:13:13  INFO        ⌛ Aguardando 11.9s...
+15:13:25  INFO      [22/30]  Transportes / 2023
+15:13:25  INFO        GET  formulário  (tentativa 1)
+15:13:25  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:13:25  INFO        POST Transportes 2023  (9 ramos)
+15:13:26  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:13:26  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:13:26  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2023.html
+15:13:26  INFO        ✓   54 linhas parseadas  (Transportes/2023)
+15:13:26  INFO        ⌛ Aguardando 10.4s...
+15:13:36  INFO      [23/30]  Transportes / 2024
+15:13:36  INFO        GET  formulário  (tentativa 1)
+15:13:36  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:13:36  INFO        POST Transportes 2024  (9 ramos)
+15:13:36  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:13:36  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:13:36  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2024.html
+15:13:37  INFO        ✓   56 linhas parseadas  (Transportes/2024)
+15:13:37  INFO        ⌛ Aguardando 11.7s...
+15:13:48  INFO      [24/30]  Transportes / 2025
+15:13:48  INFO        GET  formulário  (tentativa 1)
+15:13:48  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:13:48  INFO        POST Transportes 2025  (9 ramos)
+15:13:48  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:13:48  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:13:48  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Transportes\2025.html
+15:13:49  INFO        ✓   58 linhas parseadas  (Transportes/2025)
+15:13:49  INFO        ⌛ Aguardando 10.8s...
+15:13:59  INFO      [25/30]  Garantia / 2020
+15:13:59  INFO        GET  formulário  (tentativa 1)
+15:13:59  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:13:59  INFO        POST Garantia 2020  (2 ramos)
+15:14:00  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:14:00  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:14:00  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2020.html
+15:14:00  INFO        ✓   57 linhas parseadas  (Garantia/2020)
+15:14:00  INFO        ⌛ Aguardando 4.1s...
+15:14:04  INFO      [26/30]  Garantia / 2021
+15:14:04  INFO        GET  formulário  (tentativa 1)
+15:14:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:14:04  INFO        POST Garantia 2021  (2 ramos)
+15:14:04  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:14:04  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:14:04  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2021.html
+15:14:04  INFO        ✓   57 linhas parseadas  (Garantia/2021)
+15:14:04  INFO        ⌛ Aguardando 11.1s...
+15:14:15  INFO      [27/30]  Garantia / 2022
+15:14:15  INFO        GET  formulário  (tentativa 1)
+15:14:15  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:14:15  INFO        POST Garantia 2022  (2 ramos)
+15:14:15  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:14:15  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:14:15  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2022.html
+15:14:16  INFO        ✓   56 linhas parseadas  (Garantia/2022)
+15:14:16  INFO        ⌛ Aguardando 4.7s...
+15:14:20  INFO      [28/30]  Garantia / 2023
+15:14:20  INFO        GET  formulário  (tentativa 1)
+15:14:20  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:14:20  INFO        POST Garantia 2023  (2 ramos)
+15:14:20  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:14:20  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:14:20  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2023.html
+15:14:20  INFO        ✓   56 linhas parseadas  (Garantia/2023)
+15:14:20  INFO        ⌛ Aguardando 4.2s...
+15:14:25  INFO      [29/30]  Garantia / 2024
+15:14:25  INFO        GET  formulário  (tentativa 1)
+15:14:25  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:14:25  INFO        POST Garantia 2024  (2 ramos)
+15:14:25  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:14:25  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:14:25  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2024.html
+15:14:25  INFO        ✓   61 linhas parseadas  (Garantia/2024)
+15:14:25  INFO        ⌛ Aguardando 11.2s...
+15:14:36  INFO      [30/30]  Garantia / 2025
+15:14:36  INFO        GET  formulário  (tentativa 1)
+15:14:36  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 200 OK"
+15:14:36  INFO        POST Garantia 2025  (2 ramos)
+15:14:36  INFO      HTTP Request: POST https://www2.susep.gov.br/menuestatistica/ses/premiosesinistros.aspx?id=54 "HTTP/1.1 302 Found"
+15:14:36  INFO      HTTP Request: GET https://www2.susep.gov.br/menuestatistica/ses/resp_premiosesinistros.aspx "HTTP/1.1 200 OK"
+15:14:36  INFO        💾 HTML salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\raw\Garantia\2025.html
+15:14:36  INFO        ✓   66 linhas parseadas  (Garantia/2025)
+15:14:36  INFO        ⏸  Pausa longa: 27s
+15:14:36  INFO        ⌛ Aguardando 26.6s...
+15:15:03  INFO      
+✅ Total coletado: 1,864 linhas
+15:15:03  INFO      💾 CSV salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\clean\fato_ses.csv
+15:15:05  INFO      📊 Excel salvo: C:\Users\hpmns\OneDrive\Desktop\AKAD-CASE\data\excel\fato_ses.xlsx
+15:15:05  INFO      🏁 Concluído!

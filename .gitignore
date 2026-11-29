@@ -1,0 +1,13 @@
+# Segredos
+.env
+*.env
+
+# Ambiente Python
+.venv/
+__pycache__/
+
+# Logs dos agentes (podem conter perguntas e respostas)
+agentes/logs/*.jsonl
+
+# Material confidencial do processo seletivo
+Case-Programa_de_Trainee_Akad_2027_1.pdf
