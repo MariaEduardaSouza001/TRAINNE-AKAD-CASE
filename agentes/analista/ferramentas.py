@@ -74,7 +74,7 @@ def consulta_pandas(codigo: str) -> str:
 
     Variáveis disponíveis: pd e cada tabela pelo nome (fato, resumo_lob_ano,
     seguradora_lob_ano, periodo_lob, seguradoras_ano, sinistralidade_seg,
-    relevantes, akad_posicao, akad_comparativo). A última linha deve ser uma
+    q4_destaque, relevantes, akad_posicao, akad_comparativo). A última linha deve ser uma
     expressão, que é devolvida como resultado.
 
     Args:
@@ -159,8 +159,8 @@ ESQUEMAS = [
         "name": "consulta_pandas",
         "description": ("Executa código pandas sobre os dados, para cálculos que as tabelas prontas não cobrem. "
                         "Variáveis: pd e cada tabela pelo nome (fato, resumo_lob_ano, seguradora_lob_ano, "
-                        "periodo_lob, seguradoras_ano, sinistralidade_seg, relevantes, akad_posicao, "
-                        "akad_comparativo). A última linha deve ser uma expressão (é o resultado)."),
+                        "periodo_lob, seguradoras_ano, sinistralidade_seg, q4_destaque, relevantes, "
+                        "akad_posicao, akad_comparativo). A última linha deve ser uma expressão (é o resultado)."),
         "parameters": {"type": "object", "properties": {
             "codigo": {"type": "string", "description": "Código pandas."},
         }, "required": ["codigo"]},

@@ -16,12 +16,11 @@ AKAD-CASE/
     raw/{LOB}/{ano}.html  ← HTML bruto de cada consulta (cache e auditoria)
     clean/fato_ses.csv    ← tabela fato: 1 linha por seguradora × LOB × ano
     excel/fato_ses.xlsx   ← Excel final (abas analíticas, R$ e %)
-  agentes/              ← tudo dos agentes de IA (detalhes em agentes/README.md)
-    analista/           ← main.py: responde perguntas sobre os dados (pronto)
-    coordenador/ pesquisador/ critico/ juiz/ clientes/   ← próximos agentes
-    docs/               ← ARQUITETURA_AGENTES.md: arquitetura, riscos e SLOs
-    saidas/             ← respostas geradas (ex.: respostas_case.md)
-    logs/               ← logs de execução (tokens, custo, tempo)
+  agentes/              ← agente de insights (detalhes em agentes/README.md)
+    analista/           ← único agente que roda (Gemini)
+    saidas/             ← insights_mercado.md, q12_rascunho.md
+    pesquisa/           ← trechos que você cola de sites confiáveis
+    docs/               ← arquitetura do que está implementado
   Exporta.xls           ← gabarito: exportação manual do SES (14 ramos, 2020–2025)
   scraper.log           ← log de execução da coleta
   requirements.txt
@@ -68,53 +67,63 @@ python scraper/ses_scraper.py
 # 2. Validar contra o gabarito
 python pipeline/validate.py --gabarito Exporta.xls --fato data/clean/fato_ses.csv
 
-# 3. Gerar o Excel analítico (sobrescreve data/excel/fato_ses.xlsx)
+# 3. Gerar o Excel de 7 abas (se não rodou o scraper agora)
 python pipeline/transform.py
 ```
 
-> O scraper também grava um `fato_ses.xlsx` simples. Sempre rode o `transform.py` depois
-> para obter a versão completa e formatada.
+> O scraper já chama o `transform.py` no final. `--apenas-excel` também gera as 7 abas.
 
 ## Agente analista – `agentes/analista/main.py`
 
-> Arquitetura multiagente completa (pesquisador, crítico, juiz, simulação de clientes),
-> riscos e SLOs: [agentes/docs/ARQUITETURA_AGENTES.md](agentes/docs/ARQUITETURA_AGENTES.md).
+Único agente implementado. Consultor de estratégia sobre os dados do SES (Gemini,
+`gemini-3.1-flash-lite`). **Não** responde as perguntas 1–11 (já estão no Excel/Power BI).
+Gera insights e o rascunho da pergunta 12.
 
-Agente que responde perguntas em linguagem natural sobre os dados, usando o **Groq**
-(plano gratuito, modelo padrão `qwen/qwen3.8-27b`). Ele tem três ferramentas e decide sozinho quais chamar:
+Não há coordenador, pesquisador, crítico, juiz nem simulação de clientes. Esses nomes
+aparecem só como pastas vazias; não têm código.
 
 | Ferramenta | O que faz |
 |---|---|
-| `listar_tabelas` | Mostra as tabelas analíticas disponíveis (as mesmas do Excel) e suas colunas |
-| `ver_tabela` | Lê uma tabela com filtro por LOB/ano e ordenação |
-| `consulta_pandas` | Executa um cálculo pandas sobre os dados, para o que as tabelas não cobrem |
+| `listar_tabelas` | Mostra as tabelas analíticas (as mesmas do Excel) |
+| `ver_tabela` | Lê uma tabela com filtro por LOB/ano |
+| `consulta_pandas` | Cálculo pandas para o que as tabelas prontas não cobrem |
+| `ler_pesquisas` | Lê trechos que você salvou em `agentes/pesquisa/` |
+| `ler_site` | Abre URL **somente** da lista de fontes confiáveis (`web.py`) |
 
 ```powershell
-$env:GROQ_API_KEY = "gsk_..."              # chave grátis em console.groq.com/keys
-python agentes/analista/main.py --checar
-python agentes/analista/main.py --case     # 12 perguntas → agentes/saidas/respostas_case.md
+# Chave no .env da raiz:  GEMINI_API_KEY=...   (https://aistudio.google.com/apikey)
+.\.venv\Scripts\python agentes/analista/main.py --checar
+.\.venv\Scripts\python agentes/analista/main.py --insights   # → agentes/saidas/insights_mercado.md
+.\.venv\Scripts\python agentes/analista/main.py --q12        # → agentes/saidas/q12_rascunho.md
+.\.venv\Scripts\python agentes/analista/main.py -p "Qual a sinistralidade da Transportes em 2025?"
+.\.venv\Scripts\python agentes/analista/main.py              # chat
 ```
 
-Detalhes, escolha de modelo e resultados dos testes: [agentes/README.md](agentes/README.md).
+Como usar, fontes e limites: [agentes/README.md](agentes/README.md).
+O que o código faz (loop, segurança, bloqueios): [agentes/docs/ARQUITETURA_AGENTES.md](agentes/docs/ARQUITETURA_AGENTES.md).
 
-> `consulta_pandas` executa código gerado pelo modelo na sua máquina. É adequado para
-> uso local/demonstração; não exponha o agente a usuários externos sem isolar essa execução.
+> `consulta_pandas` executa código gerado pelo modelo na sua máquina. Uso local apenas.
 
-## Excel final – `data/excel/fato_ses.xlsx`
+As respostas escritas das perguntas 01–11 ficam em `data/excel/respostas_case.xlsx` (aba `Respostas`).
+
+## Excel do Power BI – `data/excel/fato_ses.xlsx`
 
 Valores monetários em **R$** e taxas em **%**, com cabeçalho fixo e filtro em todas as abas.
 
 | Aba | Conteúdo | Pergunta |
 |---|---|---|
+| `Ramos` | LOB × códigos SUSEP (RCG 0351, E&O 0378, Empresarial 0118, Transportes 9 ramos, Garantia 0775/0776) | base |
+| `Respostas` | Resposta escrita das perguntas 01–11 | 1–11 |
 | `Fato` | Tabela completa coletada do SES | base |
-| `Resumo` | KPIs por LOB × ano, com crescimento ano a ano (`premio_yoy`) | base |
+| `Resumo` | KPIs por LOB × ano | base |
 | `RCG`, `EO`, `Empresarial`, `Transportes`, `Garantia` | Fato filtrado por LOB | base |
 | `Akad` | Linhas da Akad (código 02798) | base |
 | `Akad_Mercado` | Akad × Mercado × Relevantes por LOB × ano | 10, 11 |
 | `Ranking` | Seguradoras por market share em 2024 e 2025 | 8, 10 |
 | `Periodo_LOB` | Prêmio, sinistralidade, lucro, margem e crescimento 2020→2025 por LOB | 1, 3, 5, 6, 7 |
-| `Seguradoras_Ano` | Quantidade de seguradoras por LOB × ano | 2 |
-| `Sinistralidade_Seg` | Seguradoras ordenadas pela sinistralidade do período | 4 |
+| `Seguradoras_Ano` | Seguradoras ativas (prêmio ganho > 0) por LOB × ano | 2 |
+| `Sinistralidade_Seg` | Ranking completo de sinistralidade por seguradora | 4 |
+| `Q4_Destaque` | Pior sinistralidade de cada LOB, só share ≥ 1% | 4 |
 | `Relevantes` | Seguradoras que somam 80% do prêmio de cada LOB × Mercado | 8 |
 | `Serie_Anual` | Série anual de sinistro, sinistralidade, lucro e margem | 9 |
 | `Akad_Posicao` | Market share, ranking e se a Akad está no top 80%, por LOB × ano | 10 |
@@ -165,8 +174,7 @@ Página: `premiosesinistros.aspx?id=54` (Seguros: Prêmios e Sinistros → Opera
 | Tabela de resultado | `gvSaida` |
 
 ## Pontos de atenção conhecidos
-- **Q2 (seguradoras ativas):** a contagem atual inclui seguradoras que aparecem com prêmio
-  zero ou negativo. Considerando só Prêmio Ganho > 0, os números caem e o líder de 2020 muda.
-- **Q4 (maior sinistralidade):** sem um corte mínimo de prêmio, o topo do ranking é ocupado
-  por seguradoras com prêmio irrisório. Recomenda-se filtrar por market share mínimo.
+- **Q2 (seguradoras ativas):** a aba `Seguradoras_Ano` conta só quem tem Prêmio Ganho > 0.
+- **Q4 (maior sinistralidade):** a aba `Q4_Destaque` usa market share ≥ 1%, senão
+  o ranking é puxado por prêmio irrisório.
 - O certificado do site da SUSEP não é validado (`verify=False`).

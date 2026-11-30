@@ -46,8 +46,9 @@ def carregar_tabelas() -> dict[str, pd.DataFrame]:
         "resumo_lob_ano": tf.resumo_lob_ano(df),               # KPIs por LOB e ano
         "seguradora_lob_ano": seg,                             # KPIs por seguradora, LOB e ano
         "periodo_lob": tf.tabela_periodo_lob(df),              # Q1, Q3, Q5, Q6, Q7
-        "seguradoras_ano": tf.tabela_seguradoras_ano(df),      # Q2 (contagem bruta)
-        "sinistralidade_seg": tf.tabela_sinistralidade_seg(df),# Q4
+        "seguradoras_ano": tf.tabela_seguradoras_ano(df),      # Q2 (ativas, prêmio > 0)
+        "sinistralidade_seg": tf.tabela_sinistralidade_seg(df),# Q4 ranking
+        "q4_destaque": tf.tabela_q4_destaque(df),              # Q4 Power BI (share ≥ 1%)
         "relevantes": tf.tabela_relevantes(df),                # Q8
         "akad_posicao": tf.tabela_akad_posicao(seg),           # Q10
         "akad_comparativo": tf.tabela_akad_comparativo(df),    # Q11

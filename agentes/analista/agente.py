@@ -22,15 +22,15 @@ import time
 import openai
 from openai import OpenAI
 
-from config import (CACHE, GROQ_API_KEY, GROQ_URL, MAX_ITERACOES, MAX_RETENTATIVAS, MAX_TOKENS,
+from config import (CACHE, GEMINI_API_KEY, GEMINI_URL, MAX_ITERACOES, MAX_RETENTATIVAS, MAX_TOKENS,
                     MODEL, MODEL_RESERVA, ORCAMENTO_CARACTERES, SAIDA_INSIGHTS, SAIDA_Q12,
                     TEMPERATURA)
 from ferramentas import ESQUEMAS, FERRAMENTAS
 from prompts import SISTEMA, TAREFA_INSIGHTS, TAREFA_Q12
 
-# Cliente no formato OpenAI apontando para o Groq.
+# Cliente no formato OpenAI apontando para o Google Gemini.
 # max_retries: em erro 429 por minuto, o cliente espera e tenta de novo sozinho.
-client = OpenAI(base_url=GROQ_URL, api_key=GROQ_API_KEY or "sem-chave",
+client = OpenAI(base_url=GEMINI_URL, api_key=GEMINI_API_KEY or "sem-chave",
                 max_retries=MAX_RETENTATIVAS, timeout=120)
 
 # Modelo em uso agora (muda para o reserva se o principal esgotar)
@@ -190,13 +190,9 @@ def perguntar(historico: list, pergunta: str, verbose: bool = True, usar_cache: 
             break
 
         # Registra o pedido do modelo e executa cada ferramenta
-        mensagens.append({
-            "role": "assistant",
-            "content": msg.content or "",
-            "tool_calls": [{"id": c.id, "type": "function",
-                            "function": {"name": c.function.name, "arguments": c.function.arguments}}
-                           for c in msg.tool_calls],
-        })
+        # Devolve a mensagem do modelo INTEIRA: o Gemini 3 exige a assinatura de pensamento
+        # (extra_content) de volta junto com cada chamada de ferramenta, senão dá erro 400.
+        mensagens.append(msg.model_dump(exclude_none=True))
         for chamada in msg.tool_calls:
             nome, args = chamada.function.name, chamada.function.arguments
             if verbose:
@@ -230,7 +226,7 @@ def _salvar(caminho, titulo: str, texto: str) -> None:
     """Salva um relatório em Markdown com cabeçalho de origem."""
     caminho.parent.mkdir(parents=True, exist_ok=True)
     caminho.write_text(
-        f"# {titulo}\n\n_Gerado pelo agente `agentes/analista/` com `{modelo_atual}` (Groq), "
+        f"# {titulo}\n\n_Gerado pelo agente `agentes/analista/` com `{modelo_atual}` (Gemini), "
         f"a partir dos dados do SES/SUSEP. Confira números e itens marcados "
         f"\"[conhecimento geral – verificar]\" antes de usar._\n\n{texto}\n",
         encoding="utf-8")
@@ -254,7 +250,7 @@ def gerar_q12(usar_cache: bool = True) -> None:
 def chat(usar_cache: bool = True) -> None:
     """Conversa no terminal para explorar o mercado e testar ideias. 'sair' encerra."""
     historico: list = []
-    print(f"Consultor de mercado ({modelo_atual} via Groq) – pergunte ou teste uma ideia (ou 'sair').")
+    print(f"Consultor de mercado ({modelo_atual} via Gemini) – pergunte ou teste uma ideia (ou 'sair').")
     print("Ex.: 'Por que a sinistralidade de RCG explodiu em 2023?' | "
           "'Faz sentido a Akad focar em Transportes?' | 'Critique minha ideia: ...'")
     while True:
