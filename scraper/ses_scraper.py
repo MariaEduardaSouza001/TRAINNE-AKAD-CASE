@@ -6,7 +6,7 @@ Arquitetura:
   • Cada LOB seleciona TODOS os seus ramos de uma vez (multi-select)
   • HTML bruto salvo em  data/raw/{lob}/{ano}.html
   • Dados parseados salvos em  data/clean/fato_ses.csv
-  • Excel final salvo em  data/excel/fato_ses.xlsx  (1 aba por LOB + aba Fato)
+  • Excel final: pipeline/transform.py grava data/excel/fato_ses.xlsx (7 abas do Power BI)
 
 Uso:
   cd c:\\Users\\hpmns\\OneDrive\\Desktop\\AKAD-CASE
@@ -410,65 +410,15 @@ def rodar(
 
 
 # ═══════════════════════════════════════════════════════════
-# Geração do Excel para Power BI
+# Excel final = as 7 abas do Power BI (pipeline/transform.py)
 # ═══════════════════════════════════════════════════════════
 
-def gerar_excel(fato: pd.DataFrame) -> Path:
-    """
-    Gera data/excel/fato_ses.xlsx com as abas:
-      Fato          → tabela flat completa (para Power BI)
-      Resumo        → prêmio ganho e sinistralidade por LOB × ano
-      RCG / EO / Empresarial / Transportes / Garantia  → dados por LOB
-      Akad          → só a Akad (02798) em todos os LOBs
-    """
-    EXCEL.mkdir(parents=True, exist_ok=True)
-    xlsx_path = EXCEL / "fato_ses.xlsx"
-
-    # Colunas de valor para formatação
-    COLS_VALOR = [c for c in fato.columns if c not in
-                  ("codigo_seguradora", "empresa", "lob", "ano")]
-
-    # ── Resumo ──────────────────────────────────────────────
-    if "premio_ganho" in fato.columns and "sinistro_ocorrido" in fato.columns:
-        resumo = (
-            fato.groupby(["lob", "ano"])
-            .agg(
-                premio_ganho    =("premio_ganho",    "sum"),
-                sinistro_ocorrido=("sinistro_ocorrido","sum"),
-            )
-            .assign(sinistralidade=lambda d: (
-                d["sinistro_ocorrido"] / d["premio_ganho"].replace(0, float("nan"))
-            ))
-            .reset_index()
-        )
-    else:
-        resumo = pd.DataFrame()
-
-    # ── Akad ────────────────────────────────────────────────
-    akad = fato[fato["codigo_seguradora"].astype(str).str.strip() == "02798"].copy()
-
-    with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
-        # Aba Fato (tabela flat → Power BI)
-        fato.to_excel(writer, sheet_name="Fato", index=False)
-
-        # Aba Resumo
-        if not resumo.empty:
-            resumo.to_excel(writer, sheet_name="Resumo", index=False)
-
-        # Uma aba por LOB
-        for lob in LOBS:
-            df_lob = fato[fato["lob"] == lob]
-            if not df_lob.empty:
-                # Nome de aba sem caracteres especiais
-                sheet_name = lob[:31]
-                df_lob.to_excel(writer, sheet_name=sheet_name, index=False)
-
-        # Aba Akad
-        if not akad.empty:
-            akad.to_excel(writer, sheet_name="Akad", index=False)
-
-    log.info(f"📊 Excel salvo: {xlsx_path}")
-    return xlsx_path
+def gerar_excel(_fato: pd.DataFrame | None = None) -> Path:
+    """Lê o CSV e grava fato_ses.xlsx com as abas que o dashboard usa."""
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import transform as tf  # noqa: E402
+    df = tf.carregar()
+    return tf.gerar_excel(df)
 
 
 # ═══════════════════════════════════════════════════════════
@@ -491,7 +441,7 @@ def main():
     )
     parser.add_argument(
         "--apenas-excel", action="store_true",
-        help="Não scrapa; apenas gera Excel a partir do CSV existente",
+        help="Não scrapa; gera as 7 abas do Power BI a partir do CSV",
     )
     args = parser.parse_args()
 
