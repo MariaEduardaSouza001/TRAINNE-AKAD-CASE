@@ -8,6 +8,12 @@ __pycache__/
 
 # Logs dos agentes (podem conter perguntas e respostas)
 agentes/logs/*.jsonl
+scraper.log
+
+# Cache e arquivos temporários do Office
+agentes/saidas/cache_respostas.json
+agentes/saidas/~$*
+~$*
 
 # Material confidencial do processo seletivo
 Case-Programa_de_Trainee_Akad_2027_1.pdf

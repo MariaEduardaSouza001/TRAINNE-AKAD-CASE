@@ -16,10 +16,9 @@ ROOT = AGENTES.parent                                # raiz do projeto (AKAD-CAS
 PIPELINE = ROOT / "pipeline"                         # de onde importamos transform.py
 
 # ─────────────────────────────────────────────────────────
-# Groq
+# Google Gemini (endpoint compatível com OpenAI)
 # ─────────────────────────────────────────────────────────
-# Endpoint compatível com o formato OpenAI
-GROQ_URL = "https://api.groq.com/openai/v1"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
 def _carregar_env(caminho: Path) -> None:
     """Lê variáveis de um arquivo .env (linhas CHAVE=valor) sem sobrescrever as do terminal.
@@ -38,19 +37,18 @@ def _carregar_env(caminho: Path) -> None:
 
 _carregar_env(ROOT / ".env")
 
-# A chave vem do terminal ($env:GROQ_API_KEY) ou do arquivo .env na raiz.
+# A chave vem do terminal ($env:GEMINI_API_KEY) ou do arquivo .env na raiz.
 # NUNCA escreva a chave neste arquivo.
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
 # Modelo com suporte a ferramentas. Troque sem mexer no código:
-#   $env:GROQ_MODEL = "<nome>"   (veja a lista com: main.py --checar)
-# qwen/qwen3.8-27b acertou o teste da Q3 (RCG 52,7% × Transportes 52,6%) em 29/11/2026.
-MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
+#   $env:GEMINI_MODEL = "<nome>"   (veja a lista com: main.py --checar)
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
 # Modelo reserva: usado automaticamente quando o principal esgota o limite do plano
-# grátis. Defina no .env (GROQ_MODEL_RESERVA=<nome>) com um nome da lista do --checar.
+# grátis. Defina no .env (GEMINI_MODEL_RESERVA=<nome>) com um nome da lista do --checar.
 # Vazio = sem reserva.
-MODEL_RESERVA = os.getenv("GROQ_MODEL_RESERVA", "")
+MODEL_RESERVA = os.getenv("GEMINI_MODEL_RESERVA", "")
 
 # Temperatura: 0,3 = um pouco de variação, bom para gerar ideias sem perder o rigor
 TEMPERATURA = 0.3

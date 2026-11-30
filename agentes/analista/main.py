@@ -31,54 +31,56 @@ import sys
 
 import openai
 
-from config import GROQ_API_KEY, MODEL, MODEL_RESERVA
+from config import GEMINI_API_KEY, MODEL, MODEL_RESERVA
 
 
-def checar_groq() -> bool:
+def _modelo_disponivel(nome: str, modelos: list[str]) -> bool:
+    return nome in modelos or f"models/{nome}" in modelos
+
+
+def checar_gemini() -> bool:
     """Verifica se a chave existe, se é válida e se o modelo configurado está disponível.
 
     Mostra o que fazer em cada caso de falha. Devolve True se está tudo pronto.
     """
-    if not GROQ_API_KEY:
-        print("❌ GROQ_API_KEY não definida.")
-        print('   Crie em https://console.groq.com/keys e coloque no arquivo .env na raiz do projeto:')
-        print('       GROQ_API_KEY=gsk_...')
-        print('   (copie o .env.exemplo para .env) – ou, só nesta janela:  $env:GROQ_API_KEY = "gsk_..."')
+    if not GEMINI_API_KEY:
+        print("❌ GEMINI_API_KEY não definida.")
+        print('   Crie em https://aistudio.google.com/apikey e coloque no arquivo .env na raiz do projeto:')
+        print('       GEMINI_API_KEY=AIza...')
+        print('   ou, só nesta janela:  $env:GEMINI_API_KEY = "AIza..."')
         return False
 
     from agente import client   # importa aqui para não carregar dados à toa
     try:
         modelos = [m.id for m in client.models.list().data]
     except openai.AuthenticationError:
-        print("❌ Chave do Groq inválida. Gere outra em https://console.groq.com/keys")
+        print("❌ Chave do Gemini inválida. Gere outra em https://aistudio.google.com/apikey")
         return False
     except openai.APIConnectionError:
-        print("❌ Sem conexão com o Groq. Verifique a internet.")
+        print("❌ Sem conexão com o Gemini. Verifique a internet.")
         return False
 
-    if MODEL not in modelos:
-        print(f"❌ Modelo '{MODEL}' não disponível no Groq.")
-        # Esconde modelos que não são de conversa (áudio, moderação/guard)
-        fora = ("whisper", "tts", "guard", "playai", "orpheus", "distil")
-        conversa = sorted(m for m in modelos if not any(f in m.lower() for f in fora))
-        print("   Modelos de conversa disponíveis:")
-        for m in conversa:
+    if not _modelo_disponivel(MODEL, modelos):
+        print(f"❌ Modelo '{MODEL}' não disponível no Gemini.")
+        conversa = sorted(m.removeprefix("models/") for m in modelos if "gemini" in m.lower())
+        print("   Modelos Gemini disponíveis:")
+        for m in conversa[:25]:
             print(f"     - {m}")
-        print('   Troque com:  $env:GROQ_MODEL = "<nome>"   (prefira os maiores, ex.: 70b, 27b, 120b)')
+        print('   Troque com:  $env:GEMINI_MODEL = "<nome>"   (ou GEMINI_MODEL=<nome> no .env)')
         return False
 
-    print(f"✅ Groq ok – modelo '{MODEL}' disponível.")
+    print(f"✅ Gemini ok – modelo '{MODEL}' disponível.")
     if MODEL_RESERVA:
-        ok = "disponível" if MODEL_RESERVA in modelos else "NÃO encontrado – confira o nome"
+        ok = "disponível" if _modelo_disponivel(MODEL_RESERVA, modelos) else "NÃO encontrado – confira o nome"
         print(f"   Reserva: '{MODEL_RESERVA}' ({ok}).")
     else:
-        print("   Sem modelo reserva (opcional: GROQ_MODEL_RESERVA=<nome> no .env).")
+        print("   Sem modelo reserva (opcional: GEMINI_MODEL_RESERVA=<nome> no .env).")
     return True
 
 
 def main() -> None:
     """Lê os argumentos da linha de comando e executa o modo escolhido."""
-    ap = argparse.ArgumentParser(description="Agente de insights de mercado – Case Akad (Groq)")
+    ap = argparse.ArgumentParser(description="Agente de insights de mercado – Case Akad (Gemini)")
     ap.add_argument("--checar", action="store_true", help="Só verifica chave e modelo")
     ap.add_argument("--insights", action="store_true",
                     help="Gera o relatório de insights em agentes/saidas/insights_mercado.md")
@@ -90,7 +92,7 @@ def main() -> None:
     args = ap.parse_args()
 
     # Sempre confere chave e modelo antes; sem isso não há o que rodar
-    if not checar_groq():
+    if not checar_gemini():
         sys.exit(1)
     if args.checar:
         return
@@ -108,11 +110,11 @@ def main() -> None:
         else:
             chat(cache)
     except openai.RateLimitError:
-        sys.exit("Limite do plano grátis do Groq esgotado (e sem modelo reserva disponível).\n"
+        sys.exit("Limite do plano grátis do Gemini esgotado (e sem modelo reserva disponível).\n"
                  "Espere alguns minutos (ou até amanhã, se for o limite diário), ou defina\n"
-                 "GROQ_MODEL_RESERVA=<outro modelo do --checar> no arquivo .env.")
+                 "GEMINI_MODEL_RESERVA=<outro modelo do --checar> no arquivo .env.")
     except openai.APIConnectionError:
-        sys.exit("Conexão com o Groq caiu. Verifique a internet.")
+        sys.exit("Conexão com o Gemini caiu. Verifique a internet.")
 
 
 if __name__ == "__main__":

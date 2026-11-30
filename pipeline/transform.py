@@ -3,11 +3,12 @@ Pipeline de Transformação e Modelagem – AKAD Case
 ===================================================
 Lê  data/clean/fato_ses.csv  (gerado por scraper/ses_scraper.py) e produz:
 
-  data/excel/fato_ses.xlsx  com as seguintes abas:
-    Fato, Resumo, uma aba por LOB, Akad, Akad_Mercado, Ranking
+  data/excel/fato_ses.xlsx  com as abas:
+    Ramos, Respostas, Fato, Resumo, uma aba por LOB, Akad, Akad_Mercado, Ranking
     Periodo_LOB        → perguntas 01, 03, 05, 06 e 07
-    Seguradoras_Ano    → pergunta 02
-    Sinistralidade_Seg → pergunta 04
+    Seguradoras_Ano    → pergunta 02 (ativas: prêmio ganho > 0)
+    Sinistralidade_Seg → pergunta 04 (ranking completo)
+    Q4_Destaque        → pergunta 04 (1 por LOB, share ≥ 1%)
     Relevantes         → pergunta 08
     Serie_Anual        → pergunta 09
     Akad_Posicao       → pergunta 10
@@ -40,6 +41,7 @@ EXCEL_DIR = ROOT / "data" / "excel"
 FATO_PATH = CLEAN_DIR / "fato_ses.csv"
 
 CODIGO_AKAD = "02798"
+SHARE_MINIMO_Q4 = 0.01  # corte da pergunta 04 no Power BI (materialidade)
 
 LOB_RAMOS = {
     "RCG":         ["0351"],
@@ -57,6 +59,19 @@ LOB_DISPLAY = {
     "Transportes": "Transportes",
     "Garantia":    "Garantia",
 }
+
+
+def tabela_ramos() -> pd.DataFrame:
+    """LOB do case × códigos SUSEP dos ramos (PDF)."""
+    return pd.DataFrame([
+        {
+            "lob": lob,
+            "nome": LOB_DISPLAY.get(lob, lob),
+            "ramos": ", ".join(ramos),
+            "qtd_ramos": len(ramos),
+        }
+        for lob, ramos in LOB_RAMOS.items()
+    ])
 
 
 # ═══════════════════════════════════════════════════════════
@@ -235,12 +250,29 @@ def tabela_periodo_lob(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def tabela_seguradoras_ano(df: pd.DataFrame) -> pd.DataFrame:
-    """Pergunta 02: quantas seguradoras aparecem em cada LOB e ano."""
+    """Pergunta 02: seguradoras ativas (prêmio ganho > 0) por LOB e ano."""
+    por_seg = (
+        df.groupby(["lob", "ano", "codigo_seguradora"], as_index=False)["premio_ganho"]
+        .sum()
+    )
+    ativas = por_seg[por_seg["premio_ganho"] > 0]
     return (
-        df.groupby(["lob", "ano"], as_index=False)
+        ativas.groupby(["lob", "ano"], as_index=False)
         .agg(qtd_seguradoras=("codigo_seguradora", "nunique"))
         .sort_values(["ano", "qtd_seguradoras"], ascending=[True, False])
     )
+
+
+def tabela_q4_destaque(df: pd.DataFrame) -> pd.DataFrame:
+    """Pergunta 04 no Power BI: pior sinistralidade de cada LOB, só share ≥ 1%."""
+    p = tabela_sinistralidade_seg(df)
+    p = p[p["market_share"] >= SHARE_MINIMO_Q4].copy()
+    p["_rank"] = p.groupby("lob")["sinistralidade"].rank(ascending=False, method="min")
+    p = p[p["_rank"] == 1].drop(columns="_rank")
+    p["criterio"] = "share ≥ 1%"
+    return p.sort_values("sinistralidade", ascending=False)[[
+        "lob", "empresa", "sinistralidade", "premio_ganho", "market_share", "criterio",
+    ]]
 
 
 def tabela_sinistralidade_seg(df: pd.DataFrame) -> pd.DataFrame:
@@ -396,8 +428,14 @@ FMT_INTEIRO = '0'
 FMT_PP      = '0"%"'   # coluna SINISTRALIDADE ¹ do SES já vem em pontos percentuais
 
 COLS_PCT     = {"sinistralidade", "margem", "market_share", "crescimento", "premio_yoy"}
-COLS_INTEIRO = {"ano", "qtd_seguradoras", "rank_sinistralidade", "rank_premio"}
-COLS_TEXTO   = {"codigo_seguradora", "empresa", "lob", "grupo", "relevante"}
+COLS_INTEIRO = {
+    "ano", "qtd_seguradoras", "rank_sinistralidade", "rank_premio",
+    "ativas_2020", "ativas_2025", "qtd_ramos",
+}
+COLS_TEXTO   = {
+    "codigo_seguradora", "empresa", "lob", "grupo", "relevante",
+    "pergunta", "resposta", "criterio", "aba_dados", "ramos", "nome",
+}
 
 
 def _formato_coluna(nome: str) -> str | None:
@@ -445,6 +483,268 @@ def formatar_excel(xlsx_path: Path) -> None:
     wb.save(xlsx_path)
 
 
+def _formatar_aba_respostas(xlsx_path: Path) -> None:
+    from openpyxl import load_workbook
+    from openpyxl.styles import Alignment
+
+    wb = load_workbook(xlsx_path)
+    if "Respostas" not in wb.sheetnames:
+        return
+    ws = wb["Respostas"]
+    ws.column_dimensions["A"].width = 6
+    ws.column_dimensions["B"].width = 55
+    ws.column_dimensions["C"].width = 90
+    ws.column_dimensions["D"].width = 55
+    ws.column_dimensions["E"].width = 20
+    ws.row_dimensions[1].height = 22
+    for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
+        ws.row_dimensions[row[0].row].height = 70
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+    wb.save(xlsx_path)
+
+
+def _rs(valor: float) -> str:
+    if abs(valor) >= 1e9:
+        return f"R$ {valor/1e9:,.2f} bi".replace(",", "X").replace(".", ",").replace("X", ".")
+    if abs(valor) >= 1e6:
+        return f"R$ {valor/1e6:,.1f} mi".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"R$ {valor:,.0f}".replace(",", ".")
+
+
+def _pct(valor: float) -> str:
+    return f"{valor*100:.1f}%".replace(".", ",")
+
+
+def tabela_respostas(df: pd.DataFrame) -> pd.DataFrame:
+    """Uma linha por pergunta (01–11), com a resposta pronta para a banca."""
+    periodo = tabela_periodo_lob(df)
+    ativas = tabela_seguradoras_ano(df)
+    q4 = tabela_q4_destaque(df)
+    relevantes = tabela_relevantes(df)
+    serie = tabela_serie_anual(resumo_lob_ano(df))
+    akad = tabela_akad_posicao(metricas_seguradora(df))
+    comp = tabela_akad_comparativo(df)
+
+    p = periodo.set_index("lob")
+    maior_premio = p["premio_ganho"].idxmax()
+    maior_sin = p["sinistralidade"].idxmax()
+    maior_margem = p["margem"].idxmax()
+    maior_cresc_pct = p["crescimento"].idxmax()
+    maior_cresc_abs = p["crescimento_abs"].idxmax()
+
+    a20 = ativas[ativas["ano"] == 2020].set_index("lob")["qtd_seguradoras"]
+    a25 = ativas[ativas["ano"] == 2025].set_index("lob")["qtd_seguradoras"]
+    lider_20, lider_25 = a20.idxmax(), a25.idxmax()
+
+    q4_txt = "; ".join(
+        f"{r.lob}: {r.empresa} ({_pct(r.sinistralidade)}, share {_pct(r.market_share)})"
+        for r in q4.itertuples()
+    )
+
+    lucro_txt = "; ".join(
+        f"{lob}: {_rs(p.loc[lob, 'lucro'])}" for lob in p.sort_values("lucro", ascending=False).index
+    )
+    margem_txt = "; ".join(
+        f"{lob}: {_pct(p.loc[lob, 'margem'])}" for lob in p.sort_values("margem", ascending=False).index
+    )
+
+    rel_linhas = []
+    for lob, grp in relevantes.groupby("lob"):
+        mkt = grp[grp["grupo"] == "Mercado"].iloc[0]
+        rel = grp[grp["grupo"] == "Relevante"]
+        rel_linhas.append(
+            f"{lob}: {len(rel)} relevantes, sin {_pct(rel['sinistro_ocorrido'].sum() / rel['premio_ganho'].sum())} "
+            f"vs mercado {_pct(mkt['sinistralidade'])}, margem "
+            f"{_pct(rel['lucro'].sum() / rel['premio_ganho'].sum())} vs mercado {_pct(mkt['margem'])}"
+        )
+
+    sin_2020 = serie[serie["ano"] == 2020].set_index("lob")["sinistralidade"]
+    sin_2025 = serie[serie["ano"] == 2025].set_index("lob")["sinistralidade"]
+    tendencia = "; ".join(
+        f"{lob}: {_pct(sin_2020[lob])} → {_pct(sin_2025[lob])}"
+        for lob in p.index
+    )
+    mais_saudavel = p["sinistralidade"].idxmin()
+
+    pos_linhas = []
+    for lob, grp in akad.groupby("lob"):
+        a0, a1 = grp[grp["ano"] == 2020], grp[grp["ano"] == 2025]
+        if a0.empty or a1.empty:
+            continue
+        r0, r1 = a0.iloc[0], a1.iloc[0]
+        anos_rel = ", ".join(str(int(y)) for y in grp.loc[grp["relevante"], "ano"])
+        pos_linhas.append(
+            f"{lob}: share {_pct(r0.market_share)} ({int(r0.rank_premio)}º) → "
+            f"{_pct(r1.market_share)} ({int(r1.rank_premio)}º); "
+            f"relevante em: {anos_rel or 'nenhum ano'}"
+        )
+    lobs_rel_2025 = ", ".join(
+        akad[(akad["ano"] == 2025) & (akad["relevante"])]["lob"].tolist()
+    ) or "nenhuma"
+
+    def _lado(akad_v, outro_v, menor_melhor: bool) -> str:
+        if menor_melhor:
+            return "melhor" if akad_v < outro_v else "pior"
+        return "melhor" if akad_v > outro_v else "pior"
+
+    q11_linhas = []
+    for lob, grp in comp.groupby("lob"):
+        g = grp.set_index("grupo")
+        if "Akad" not in g.index:
+            continue
+        ak = g.loc["Akad"]
+        partes_g = []
+        for nome in ("Mercado", "Relevantes (Top 80%)", "Mesmo porte"):
+            if nome not in g.index:
+                continue
+            o = g.loc[nome]
+            partes_g.append(
+                f"{nome}: sin {_lado(ak.sinistralidade, o.sinistralidade, True)} "
+                f"({_pct(ak.sinistralidade)} vs {_pct(o.sinistralidade)}), "
+                f"margem {_lado(ak.margem, o.margem, False)} "
+                f"({_pct(ak.margem)} vs {_pct(o.margem)})"
+            )
+        q11_linhas.append(f"{lob}: " + "; ".join(partes_g))
+
+    linhas = [
+        {
+            "q": "Q01",
+            "pergunta": "Qual a LOB com maior prêmio no período inteiro (2020 a 2025)?",
+            "resposta": f"{maior_premio}, {_rs(p.loc[maior_premio, 'premio_ganho'])} de prêmio ganho.",
+            "criterio": "Soma do prêmio ganho 2020–2025 por LOB.",
+            "aba_dados": "Q01_03_05_06_07",
+        },
+        {
+            "q": "Q02",
+            "pergunta": "Qual a LOB com mais seguradoras ativas em 2020? E em 2025?",
+            "resposta": (
+                f"2020: {lider_20}, {int(a20[lider_20])} ativas. "
+                f"2025: {lider_25}, {int(a25[lider_25])} ativas."
+            ),
+            "criterio": "Ativa = prêmio ganho > 0 na LOB naquele ano. Não conta quem aparece no SES zerado.",
+            "aba_dados": "Q02_Ativas",
+        },
+        {
+            "q": "Q03",
+            "pergunta": "Qual a LOB com maior sinistralidade no período inteiro?",
+            "resposta": (
+                f"{maior_sin}, {_pct(p.loc[maior_sin, 'sinistralidade'])} "
+                f"(sinistro ocorrido ÷ prêmio ganho)."
+            ),
+            "criterio": "Sinistralidade recalculada: soma do sinistro ÷ soma do prêmio. Não usa a coluna da SUSEP.",
+            "aba_dados": "Q01_03_05_06_07",
+        },
+        {
+            "q": "Q04",
+            "pergunta": "Qual a seguradora com maior sinistralidade no período em cada LOB?",
+            "resposta": q4_txt,
+            "criterio": "Mesma sinistralidade recalculada. Só entra quem tem market share ≥ 1% (senão o pior é prêmio irrisório).",
+            "aba_dados": "Q04_Destaque",
+        },
+        {
+            "q": "Q05",
+            "pergunta": "Quanto foi o lucro (receitas – despesas) de cada LOB?",
+            "resposta": lucro_txt,
+            "criterio": "Lucro = prêmio ganho + receita com resseguro − sinistro ocorrido − despesa com resseguro − despesa comercial.",
+            "aba_dados": "Q01_03_05_06_07",
+        },
+        {
+            "q": "Q06",
+            "pergunta": "Quanto foi a margem (lucro/prêmio) de cada LOB?",
+            "resposta": (
+                f"Maior margem: {maior_margem}, {_pct(p.loc[maior_margem, 'margem'])}. "
+                f"Todas: {margem_txt}."
+            ),
+            "criterio": "Margem = lucro ÷ prêmio ganho. Resultado técnico simplificado (sem despesa administrativa nem resultado financeiro).",
+            "aba_dados": "Q01_03_05_06_07",
+        },
+        {
+            "q": "Q07",
+            "pergunta": "Qual LOB teve o maior crescimento em prêmio no período, em porcentagem e em valor absoluto?",
+            "resposta": (
+                f"Em %: {maior_cresc_pct}, {_pct(p.loc[maior_cresc_pct, 'crescimento'])}. "
+                f"Em R$: {maior_cresc_abs}, {_rs(p.loc[maior_cresc_abs, 'crescimento_abs'])}."
+            ),
+            "criterio": "Crescimento = prêmio 2025 ÷ prêmio 2020 − 1. Absoluto = prêmio 2025 − prêmio 2020.",
+            "aba_dados": "Q01_03_05_06_07",
+        },
+        {
+            "q": "Q08",
+            "pergunta": "Quais são as seguradoras realmente relevantes de cada LOB? Como se comportam a margem e a sinistralidade delas em relação ao mercado inteiro?",
+            "resposta": " | ".join(rel_linhas),
+            "criterio": "Relevante = ordena por prêmio e soma até 80% do prêmio da LOB. Sinistralidade e margem do grupo = soma depois divide.",
+            "aba_dados": "Q08_Relevantes",
+        },
+        {
+            "q": "Q09",
+            "pergunta": "Como é a tendência de sinistros e sinistralidade de cada LOB? Qual você considera mais saudável/atrativa?",
+            "resposta": (
+                f"Sinistralidade 2020→2025: {tendencia}. "
+                f"Leitura dos dados: {mais_saudavel} é a mais saudável no período "
+                f"(menor sinistralidade, {_pct(p.loc[mais_saudavel, 'sinistralidade'])}; "
+                f"margem {_pct(p.loc[mais_saudavel, 'margem'])}). "
+                f"E&O combina maior crescimento ({_pct(p.loc['EO', 'crescimento'])}) e maior margem "
+                f"({_pct(p.loc['EO', 'margem'])})."
+            ),
+            "criterio": "Série anual de sinistro ocorrido e sinistralidade recalculada. A parte 'saudável' é leitura dos dados, não opinião da banca.",
+            "aba_dados": "Q09_Tendencia",
+        },
+        {
+            "q": "Q10",
+            "pergunta": "Em quais LOBs a Akad é relevante? Como se comportou a posição dela no período? O que pode explicar as mudanças?",
+            "resposta": (
+                f"Relevante em 2025: {lobs_rel_2025}. "
+                + " | ".join(pos_linhas)
+                + " Leitura: ganhou escala em E&O (virou 1ª) e Transportes (8ª→3ª); RCG só entra no top 80% em 2025; Empresarial e Garantia seguem pequenos."
+            ),
+            "criterio": "Relevante = Akad está no grupo que soma 80% do prêmio daquele LOB naquele ano. Share = prêmio Akad ÷ prêmio da LOB no ano.",
+            "aba_dados": "Q10_Akad",
+        },
+        {
+            "q": "Q11",
+            "pergunta": "Considerando margem e sinistralidade, em quais LOBs a Akad é melhor que o mercado? E em relação a outras seguradoras do mesmo porte? E em relação às seguradoras relevantes?",
+            "resposta": " | ".join(q11_linhas),
+            "criterio": "Mesmo porte = prêmio entre 0,5× e 2× o da Akad na LOB (Akad fora do grupo). Melhor em sinistro = taxa menor; melhor em margem = taxa maior.",
+            "aba_dados": "Q11_Comparativo",
+        },
+    ]
+    return pd.DataFrame(linhas)
+
+
+def gerar_excel_respostas(df: pd.DataFrame, xlsx_path: Path | None = None) -> Path:
+    """Excel das perguntas 01–11: aba Respostas + tabelas de apoio."""
+    EXCEL_DIR.mkdir(parents=True, exist_ok=True)
+    if xlsx_path is None:
+        xlsx_path = EXCEL_DIR / "respostas_case.xlsx"
+
+    resumo = resumo_lob_ano(df)
+    seg = metricas_seguradora(df)
+    ativas = tabela_seguradoras_ano(df)
+    q2 = (
+        ativas[ativas["ano"].isin([2020, 2025])]
+        .pivot(index="lob", columns="ano", values="qtd_seguradoras")
+        .reset_index()
+        .rename(columns={2020: "ativas_2020", 2025: "ativas_2025"})
+    )
+
+    with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
+        tabela_respostas(df).to_excel(writer, sheet_name="Respostas", index=False)
+        tabela_periodo_lob(df).to_excel(writer, sheet_name="Q01_03_05_06_07", index=False)
+        q2.to_excel(writer, sheet_name="Q02_Ativas", index=False)
+        tabela_q4_destaque(df).to_excel(writer, sheet_name="Q04_Destaque", index=False)
+        tabela_relevantes(df).to_excel(writer, sheet_name="Q08_Relevantes", index=False)
+        tabela_serie_anual(resumo).to_excel(writer, sheet_name="Q09_Tendencia", index=False)
+        tabela_akad_posicao(seg).to_excel(writer, sheet_name="Q10_Akad", index=False)
+        tabela_akad_comparativo(df).to_excel(writer, sheet_name="Q11_Comparativo", index=False)
+
+    formatar_excel(xlsx_path)
+    _formatar_aba_respostas(xlsx_path)
+
+    print(f"📋 Respostas 01–11: {xlsx_path}")
+    return xlsx_path
+
+
 # ═══════════════════════════════════════════════════════════
 # Geração do Excel
 # ═══════════════════════════════════════════════════════════
@@ -458,54 +758,46 @@ def gerar_excel(df: pd.DataFrame, xlsx_path: Path | None = None) -> Path:
     if xlsx_path is None:
         xlsx_path = EXCEL_DIR / "fato_ses.xlsx"
 
-    # Tabelas derivadas
-    resumo   = resumo_lob_ano(df)
-    seg      = metricas_seguradora(df)
+    resumo = resumo_lob_ano(df)
+    seg = metricas_seguradora(df)
     akad_mkt = akad_vs_mercado(seg)
-    akad_df  = df[df["codigo_seguradora"] == CODIGO_AKAD].copy()
+    akad_df = df[df["codigo_seguradora"] == CODIGO_AKAD].copy()
 
-    with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
-
-        # ── 1. Fato: tabela flat completa → Power BI ──────────
-        df.to_excel(writer, sheet_name="Fato", index=False)
-
-        # ── 2. Resumo por LOB × ano ───────────────────────────
-        resumo.to_excel(writer, sheet_name="Resumo", index=False)
-
-        # ── 3. Uma aba por LOB ────────────────────────────────
-        for lob in LOB_RAMOS:
-            df_lob = df[df["lob"] == lob]
-            if not df_lob.empty:
-                df_lob.to_excel(writer, sheet_name=lob[:31], index=False)
-
-        # ── 4. Akad ───────────────────────────────────────────
-        if not akad_df.empty:
-            akad_df.to_excel(writer, sheet_name="Akad", index=False)
-
-        # ── 5. Akad vs. Mercado ───────────────────────────────
-        akad_mkt.to_excel(writer, sheet_name="Akad_Mercado", index=False)
-
-        # ── 6. Ranking de seguradoras (por LOB, ano 2024-25) ──
-        rank = (
-            seg[seg["ano"].isin([2024, 2025])]
-            .sort_values(["lob", "ano", "market_share"], ascending=[True, True, False])
-        )
-        rank.to_excel(writer, sheet_name="Ranking", index=False)
-
-        # ── Abas das perguntas do PDF ─────────────────────────
-        tabela_periodo_lob(df).to_excel(writer, sheet_name="Periodo_LOB", index=False)
-        tabela_seguradoras_ano(df).to_excel(writer, sheet_name="Seguradoras_Ano", index=False)
-        tabela_sinistralidade_seg(df).to_excel(writer, sheet_name="Sinistralidade_Seg", index=False)
-        tabela_relevantes(df).to_excel(writer, sheet_name="Relevantes", index=False)
-        tabela_serie_anual(resumo).to_excel(writer, sheet_name="Serie_Anual", index=False)
-        tabela_akad_posicao(seg).to_excel(writer, sheet_name="Akad_Posicao", index=False)
-        tabela_akad_comparativo(df).to_excel(writer, sheet_name="Akad_Comparativo", index=False)
-
-    formatar_excel(xlsx_path)
-    print(f"📊 Excel gerado: {xlsx_path}")
-    print("   Abas: Fato | Resumo | LOBs | Akad | Akad_Mercado | Ranking")
-    print("         Periodo_LOB | Seguradoras_Ano | Sinistralidade_Seg | Relevantes")
-    print("         Serie_Anual | Akad_Posicao | Akad_Comparativo")
+    try:
+        with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
+            tabela_ramos().to_excel(writer, sheet_name="Ramos", index=False)
+            tabela_respostas(df).to_excel(writer, sheet_name="Respostas", index=False)
+            df.to_excel(writer, sheet_name="Fato", index=False)
+            resumo.to_excel(writer, sheet_name="Resumo", index=False)
+            for lob in LOB_RAMOS:
+                fatia = df[df["lob"] == lob]
+                if not fatia.empty:
+                    fatia.to_excel(writer, sheet_name=lob[:31], index=False)
+            if not akad_df.empty:
+                akad_df.to_excel(writer, sheet_name="Akad", index=False)
+            akad_mkt.to_excel(writer, sheet_name="Akad_Mercado", index=False)
+            rank = (
+                seg[seg["ano"].isin([2024, 2025])]
+                .sort_values(["lob", "ano", "market_share"], ascending=[True, True, False])
+            )
+            rank.to_excel(writer, sheet_name="Ranking", index=False)
+            tabela_periodo_lob(df).to_excel(writer, sheet_name="Periodo_LOB", index=False)
+            tabela_seguradoras_ano(df).to_excel(writer, sheet_name="Seguradoras_Ano", index=False)
+            tabela_sinistralidade_seg(df).to_excel(writer, sheet_name="Sinistralidade_Seg", index=False)
+            tabela_q4_destaque(df).to_excel(writer, sheet_name="Q4_Destaque", index=False)
+            tabela_relevantes(df).to_excel(writer, sheet_name="Relevantes", index=False)
+            tabela_serie_anual(resumo).to_excel(writer, sheet_name="Serie_Anual", index=False)
+            tabela_akad_posicao(seg).to_excel(writer, sheet_name="Akad_Posicao", index=False)
+            tabela_akad_comparativo(df).to_excel(writer, sheet_name="Akad_Comparativo", index=False)
+        formatar_excel(xlsx_path)
+        _formatar_aba_respostas(xlsx_path)
+        print(f"📊 Excel gerado: {xlsx_path}")
+        print("   Abas: Ramos | Respostas | Fato | Resumo | LOBs | Akad | Akad_Mercado | Ranking")
+        print("         Periodo_LOB | Seguradoras_Ano | Sinistralidade_Seg | Q4_Destaque")
+        print("         Relevantes | Serie_Anual | Akad_Posicao | Akad_Comparativo")
+    except PermissionError:
+        print(f"⚠  {xlsx_path.name} está aberto. Feche o Excel/Power BI e rode: python pipeline/transform.py")
+    gerar_excel_respostas(df)
     return xlsx_path
 
 
